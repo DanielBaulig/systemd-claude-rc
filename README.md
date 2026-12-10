@@ -137,6 +137,12 @@ same again in worktree mode — and read off the binary:
   way (Claude Code 2.1.238+). A session that was mid-turn is told its turn was
   interrupted and carries on — observed: it restarted the killed command by
   itself and said so. The documented window is about four hours.
+- Re-verified 2026-12-10 on 2.1.341 (clean stop, `SIGKILL` and restart, then a
+  message from the app answered with the conversation intact). New since
+  2.1.280: on start the debug log shows `reconnectSession(session_…) failed:
+  … 400: Session not found` followed by `Adopted session cse_… re-queued via
+  bridge/reconnect`. The first attempt failing is expected; recovery is the
+  `Adopted` line. If a session does not come back, look here first.
 - In worktree mode the server removes the worktree of a *live* session only if
   it is clean and not ahead of its base; dirty or ahead ones are kept
   (`[bridge:worktree] kept … dirty=true` in the debug log). A removed one is
